@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: #b30059;
+    margin-bottom: 20px;
+}
+
+.gif {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 25px;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+}
+
+button {
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff4d88;
+    color: white;
+    left: 50%;
+    transform: translateX(-120%);
+}
+
+#noBtn {
+    background: #ccc;
+    color: #333;
+    left: 50%;
+    transform: translateX(20%);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <img 
+        src="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif"
+        class="gif"
+        alt="Valentine GIF"
+    >
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const music = document.getElementById("bgMusic");
+
+noBtn.addEventListener("mouseover", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+
+yesBtn.addEventListener("click", () => {
+    music.play();
+
+    document.getElementById("main").innerHTML = `
+        <h1 style="font-size:2.8rem;color:#b30059;">
+            She said YES 💍💖
+        </h1>
+        <p style="margin-top:15px;font-size:1.4rem;color:#7a003c;">
+            Best Valentine ever 🥰
+        </p>
+        <p style="margin-top:10px;font-size:1.1rem;">
+            I’m the luckiest person alive ❤️
+        </p>
+    `;
+});
+</script>
+
+</body>
+</html>
